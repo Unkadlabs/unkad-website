@@ -33,6 +33,8 @@ We built [SomaliBench](https://huggingface.co/spaces/unkadlabs/somalibench), whi
 
 Llama 3.1 refuses 97 percent of the time in English. In Somali, 7 percent. Aya goes from 80 percent to 5 percent. Qwen 2.5 from 93 to 24. Gemma 2 holds up best and still loses 38 points.
 
+> **Correction, 26 December 2026.** The numbers above are from our first count. The model we used as judge had declined to label 34 of the 800 answers, and we counted those as unclear. A native speaker has since labelled them by hand, and [the corrected paper](https://arxiv.org/abs/2605.25420) counts these refusals out of 100 requests: Llama 3.1, 100 in English and 7 in Somali. Aya, 83 and 5. Qwen 2.5, 96 and 25. Gemma 2, 100 and 60, a loss of 40. Most Somali answers that were not refusals were unclear, not harmful help.
+
 These are not marginal differences. They describe models whose safety behaviour largely evaporates when the language changes. And Somali is spoken by more than twenty million people, so this is not an edge case in any meaningful sense of the term.
 
 ## Why this happens, as far as we can tell

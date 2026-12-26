@@ -64,6 +64,8 @@ There is a reasonable expectation that this produces weaker, less stable interna
 
 We have measured that those behaviours are in fact shakier. In [SomaliBench](https://huggingface.co/spaces/unkadlabs/somalibench), we put identical harmful requests to open-weight models in English and in Somali. Llama 3.1 refuses 97 percent of the time in English and 7 percent of the time in Somali. Aya drops from 80 percent to 5 percent. Qwen from 93 to 24. The safety behaviour does not survive the translation.
 
+> **Correction, 26 December 2026.** The numbers above are from our first count. The model we used as judge had declined to label 34 of the 800 answers, and we counted those as unclear. A native speaker has since labelled them by hand, and [the corrected paper](https://arxiv.org/abs/2605.25420) counts these refusals out of 100 requests: Llama 3.1, 100 in English and 7 in Somali. Aya, 83 and 5. Qwen 2.5, 96 and 25. Most Somali answers that were not refusals were unclear, not harmful help.
+
 So we have two measurements of the same language, taken independently: it is fragmented roughly twice as hard, and its safety behaviour collapses.
 
 ## Being careful about what we are claiming
