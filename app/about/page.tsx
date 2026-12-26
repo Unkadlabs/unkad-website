@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Section from '@/components/Section';
+import Year from '@/components/lab/Year';
+import { shortDate } from '@/lib/articles';
+import { SHIPPED } from '@/lib/timeline';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -18,69 +21,13 @@ export const metadata: Metadata = {
   },
 };
 
-// Only real dates. Every entry corresponds to a shipped artifact that can be
-// checked: a dated research note, a dataset release, or the platform itself.
-const TIMELINE = [
-  {
-    date: '25 May 2026',
-    iso: '2026-05-25',
-    what: 'Before the lab: the SomaliBench paper measures the English to Somali refusal gap',
-  },
-  { date: 'Jul 2026', iso: '2026-07', what: 'Unkad Labs is founded' },
-  {
-    date: '19 Jul 2026',
-    iso: '2026-07-19',
-    what: 'Qor Af-Soomaali opens; the first corpus sentence is written',
-  },
-  {
-    date: '20 to 26 Jul 2026',
-    iso: '2026-07-20',
-    what: 'First four research notes: the token tax, the overseer, the guard collapse, the lie that moved',
-  },
-  {
-    date: '30 Jul 2026',
-    iso: '2026-07-30',
-    what: 'First open dataset release (v0.1.0) on Hugging Face',
-  },
-  {
-    date: '5 Aug 2026',
-    iso: '2026-08-05',
-    what: 'Grammaticality note: one model reads Somali, another approves word salad',
-  },
-  { date: '9 Aug 2026', iso: '2026-08-09', what: 'Corpus v0.2.1: 2,282 verified sentences' },
-  {
-    date: '12 Aug 2026',
-    iso: '2026-08-12',
-    what: 'Frontier evaluation: GPT-5.6, Gemini 3.1 Pro, and Claude Sonnet 5 against the community’s quality judgments',
-  },
-  {
-    date: '13 Aug 2026',
-    iso: '2026-08-13',
-    what: 'SomaliBench paper corrected: version 2 replaces our first refusal numbers',
-  },
-  { date: '20 Sep 2026', iso: '2026-09-20', what: 'Corpus v0.4.0: 3,629 verified sentences' },
-  {
-    date: '23 Sep 2026',
-    iso: '2026-09-23',
-    what: 'Follow-up to our own paper: most models had not understood the Somali they answered',
-  },
-  {
-    date: '26 Sep 2026',
-    iso: '2026-09-26',
-    what: 'First field survey: 28,796 AI rule files checked for hidden instructions, none found',
-  },
-  {
-    date: '19 Dec 2026',
-    iso: '2026-12-19',
-    what: 'Somali science terms: code and results released for 150 concepts',
-  },
-];
-
 export default function AboutPage() {
   return (
-    <div className="container">
-      <section className="page-open">
-        <h1>About Unkad Labs</h1>
+    <>
+      <section className="container page-open">
+        <h1>
+          <span lang="so">Unkad</span> means creation from nothing
+        </h1>
         <div className="prose">
           <p>
             Unkad Labs is an independent AI research lab working on one question: do the safety
@@ -92,6 +39,27 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="act" aria-labelledby="h-timeline">
+        <h2 id="h-timeline" className="container giant">
+          What we shipped in 2026, one bar a day
+        </h2>
+        <Year shipped={SHIPPED} />
+        <details className="container method">
+          <summary>The same record as a list</summary>
+          <dl className="rows is-dated">
+            {SHIPPED.map((s) => (
+              <div key={s.date + s.what}>
+                <dt>
+                  <time dateTime={s.date}>{shortDate(s.date)}</time>
+                </dt>
+                <dd>{s.what}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      </section>
+
+      <div className="container">
       <Section id="h-question" title="What we study">
         <div className="prose">
           <p>
@@ -188,19 +156,6 @@ export default function AboutPage() {
         </dl>
       </Section>
 
-      <Section id="h-timeline" title="Timeline">
-        <dl className="rows is-dated">
-          {TIMELINE.map((t) => (
-            <div key={t.iso + t.what}>
-<dt>
-                <time dateTime={t.iso}>{t.date}</time>
-              </dt>
-<dd>{t.what}</dd>
-</div>
-          ))}
-        </dl>
-      </Section>
-
       <Section id="h-work" title="Working with us">
         <div className="prose">
           <p>
@@ -212,6 +167,7 @@ export default function AboutPage() {
           </p>
         </div>
       </Section>
-    </div>
+      </div>
+    </>
   );
 }

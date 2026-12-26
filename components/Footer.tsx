@@ -5,13 +5,6 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
-        <div className="footer-brand">
-          <UnkadMark size={56} />
-          <p>
-            <em lang="so">Unkad</em> is Somali for creation from nothing. It shares a root with{' '}
-            <em lang="so">unug</em>, the cell.
-          </p>
-        </div>
         <nav aria-label="Footer" className="footer-nav">
           <ul>
             <li>
@@ -48,6 +41,13 @@ export default function Footer() {
             </li>
           </ul>
         </nav>
+        <div className="footer-brand">
+          <UnkadMark size={56} />
+          <p>
+            <em lang="so">Unkad</em> is Somali for creation from nothing. It shares a root with{' '}
+            <em lang="so">unug</em>, the cell.
+          </p>
+        </div>
         <p className="footer-base">
           © 2026 Unkad Labs, an independent research lab. Data is released under CC BY-SA 4.0.
         </p>

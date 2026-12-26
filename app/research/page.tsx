@@ -63,9 +63,9 @@ const PROGRAMS = [
 
 export default function ResearchPage() {
   return (
-    <div className="container">
-      <section className="page-open">
-        <h1>Research</h1>
+    <>
+      <section className="container page-open">
+        <h1>We measure what AI does in Somali</h1>
         <div className="prose">
           <p>
             Safety behaviour in a language model is learned, not installed. A model refuses
@@ -78,14 +78,17 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="wide" aria-labelledby="h-pubs">
-        <h2 id="h-pubs">Research notes</h2>
-        <PublicationsList pubs={publications} cite />
-        <p className="meta">
+      <section className="act" aria-labelledby="h-pubs">
+        <h2 id="h-pubs" className="container giant">
+          {publications.length} research notes, each drawn from its own data
+        </h2>
+        <p className="container meta">
           None of these notes is peer reviewed yet, and each one says so.
         </p>
+        <PublicationsList pubs={publications} full />
       </section>
 
+      <div className="container">
       <Section id="h-agenda" title="Research agenda">
         {PROGRAMS.map((prog) => (
           <article className="program" key={prog.name}>
@@ -189,6 +192,7 @@ export default function ResearchPage() {
 </div>
         </dl>
       </Section>
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Section from '@/components/Section';
-import LiveStats from '@/components/LiveStats';
+import CorpusField from '@/components/lab/CorpusField';
 import { CURRENT_RELEASE, RELEASES } from '@/lib/release';
 
 export const metadata: Metadata = {
@@ -126,14 +126,14 @@ const RECORD_EXAMPLE = `{
 
 export default function PlatformPage() {
   return (
-    <div className="container">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }}
       />
 
-      <section className="page-open">
-        <h1 lang="so">Qor Af-Soomaali</h1>
+      <section className="container page-open">
+        <h1 lang="so" className="is-wide">Qor Af-Soomaali</h1>
         <div className="prose">
           <p>
             <span lang="so">Qor Af-Soomaali</span>, which means &ldquo;write Somali&rdquo;, is the data program behind
@@ -155,82 +155,72 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      <Section id="h-live" title="The corpus today">
-        <LiveStats />
-          <p className="meta">
-            Counts update live from the platform. A sentence is counted once two independent
-            community validators accept it; releases additionally require linguist
-            verification.
-          </p>
-      </Section>
+      <CorpusField released={RELEASES[0].sentences ?? 0} version={RELEASES[0].version} />
 
-      <Section id="h-provenance" title="How a sentence earns its place">
-        <ol className="flow">
+      <section className="act container" aria-labelledby="h-provenance">
+        <h2 id="h-provenance" className="giant">
+          How a sentence earns its place
+        </h2>
+        <ol className="big-list is-counted">
           <li>
-            <div>
-              <span className="flow-actor">A contributor writes.</span>
-              <p>
-                Before their first sentence, every contributor explicitly consents to the open
-                license and chooses how to be credited: by name, by pseudonym, or anonymously.
-                The item records its mode, register, domain, and the contributor&rsquo;s
-                dialect from the moment it is written.
-              </p>
-            </div>
+            <h3>A contributor writes</h3>
+            <p>
+            Before their first sentence, every contributor explicitly consents to the open license and
+            chooses how to be credited: by name, by pseudonym, or anonymously. The item records its
+            mode, register, domain, and the contributor&rsquo;s dialect from the moment it is
+            written.
+            </p>
           </li>
           <li>
-            <div>
-              <span className="flow-actor">Two peers validate.</span>
-              <p>
-                Two independent community members judge each submission. Two approvals accept
-                it; two rejections reject it. Nobody validates their own work, and the platform
-                enforces one vote per person per item.
-              </p>
-            </div>
+            <h3>Two peers validate</h3>
+            <p>
+            Two independent community members judge each submission. Two approvals accept it; two
+            rejections reject it. Nobody validates their own work, and the platform enforces one vote
+            per person per item.
+            </p>
           </li>
           <li>
-            <div>
-              <span className="flow-actor">Disagreements escalate.</span>
-              <p>
-                A split vote escalates automatically, and a trusted reviewer&rsquo;s vote
-                settles it. The full validation record stays attached to the item.
-              </p>
-            </div>
+            <h3>Disagreements escalate</h3>
+            <p>
+            A split vote escalates automatically, and a trusted reviewer&rsquo;s vote settles it. The
+            full validation record stays attached to the item.
+            </p>
           </li>
           <li>
-            <div>
-              <span className="flow-actor">A linguist verifies.</span>
-              <p>
-                Community-accepted items pass to linguist reviewers for final sign-off. Only
-                verified items enter official releases.
-              </p>
-            </div>
+            <h3>A linguist verifies</h3>
+            <p>
+            Community-accepted items pass to linguist reviewers for final sign-off. Only verified
+            items enter official releases.
+            </p>
           </li>
           <li>
-            <div>
-              <span className="flow-actor">A versioned release ships.</span>
-              <p>
-                Verified items are exported with their provenance into a versioned dataset on
-                Hugging Face, with an auto-generated dataset card and a credits file honoring
-                each contributor&rsquo;s choice.
-              </p>
-            </div>
+            <h3>A versioned release ships</h3>
+            <p>
+            Verified items are exported with their provenance into a versioned dataset on Hugging
+            Face, with an auto-generated dataset card and a credits file honoring each
+            contributor&rsquo;s choice.
+            </p>
           </li>
         </ol>
-      </Section>
+      </section>
 
-      <Section id="h-modes" title="Four ways to contribute">
-        <dl className="rows">
+      <section className="act container" aria-labelledby="h-modes">
+        <h2 id="h-modes" className="giant">
+          Four ways to contribute
+        </h2>
+        <ul className="big-list">
           {MODES.map((m) => (
-            <div key={m.so}>
-<dt>
-                <span lang="so">{m.so}</span> ({m.en.toLowerCase()})
-              </dt>
-<dd>{m.what}</dd>
-</div>
+            <li key={m.so}>
+              <h3>
+                <span lang="so">{m.so}</span> <small>{m.en.toLowerCase()}</small>
+              </h3>
+              <p>{m.what}</p>
+            </li>
           ))}
-        </dl>
-      </Section>
+        </ul>
+      </section>
 
+      <div className="container">
       <Section id="h-record" title="What a released record looks like">
         <div className="prose">
           <p>
@@ -239,7 +229,7 @@ export default function PlatformPage() {
             validation history.
           </p>
         </div>
-        <pre style={{ marginTop: 'var(--s4)', maxWidth: '46rem' }}>
+        <pre>
           <code>{RECORD_EXAMPLE}</code>
         </pre>
       </Section>
@@ -308,6 +298,7 @@ export default function PlatformPage() {
           </p>
         </div>
       </Section>
-    </div>
+      </div>
+    </>
   );
 }

@@ -44,12 +44,14 @@ copy as JSX — there is no CMS and no i18n layer. The only generated content is
   in `lib/publications.ts`, which supplies the note number, artifacts, and BibTeX.
 - `app/globals.css` is the single stylesheet, the 3.0 system: **one mark, one typeface, no furniture**.
   The mark is a bar, and each bar stands for one thing counted: full height is what we measured, a
-  stub did not happen or was not clear, rust is a failure. The refusal scene, `NoteFigure` and the
-  social cards (`OgBars` in `lib/og.tsx`) all use it. Never use bars as decoration. Ink is what we
+  stub did not happen or was not clear, rust is a failure. The refusal scene, `Wall` (every research
+  note, edge to edge), the corpus scene, the year on About and the social cards (`OgBars` in
+  `lib/og.tsx`) all use it. Never use bars as decoration. Ink is what we
   measured; teal is the visitor (their guess, and everything they can press). Size does the work
   that cards, frames, rules and labels do elsewhere, so do not add those. Atkinson Hyperlegible
   Next for everything (SIL OFL), IBM Plex Mono for code only. Background `#FCFBF8`, light only.
-  Motion only answers a gesture, plus one rise of the bars on load, and all of it is off under
+  Motion only answers a gesture, and scrolling is one: walls rise and the corpus pulls back as the
+  reader scrolls. The one exception is a single rise of the bars on load. All of it is off under
   reduced motion. No Literata (the founder rejected it), no middle-dot metadata, no arrows after
   links, no all-caps labels, no em dashes in copy. The logo keeps its seven cells.
 - The home page opens with three full-screen scenes (`components/lab/`) that visitors work
@@ -65,10 +67,13 @@ copy as JSX — there is no CMS and no i18n layer. The only generated content is
 - `lib/release.ts` — the single source of truth for dataset release facts (current version,
   release table). A release bump is a one-line edit there; Home, the Qor page table, and the
   Dataset JSON-LD all derive from it.
-- `components/LiveStats.tsx` — the one client-side data path: fetches
-  `https://qor.unkad.com/api/stats` and renders **nothing** if the fetch fails, so the static page
-  degrades cleanly. Keep that property.
-  Not built, not deployed.
+- `components/lab/CorpusField.tsx` — the corpus against its goal, one mark per sentence, on Home and
+  the Qor page. It is the one client-side data path: it fetches `https://qor.unkad.com/api/stats`
+  and falls back to the released count if that fails, so what it shows is always true. The
+  sentences come from `public/lab/sentences.json`: rows of the public release picked by number in
+  `scripts/build-lab-data.mjs` (`READABLE`) and never edited.
+- `lib/timeline.ts` — what shipped, by date. Notes and releases feed it from their own lists; only
+  other events are written there.
 - `docs/` — prospectus, strategy, experiment designs, and article drafts. Substantive research
   planning lives here, not in code.
 

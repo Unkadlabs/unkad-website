@@ -22,7 +22,10 @@ export default function ContactPage() {
   return (
     <div className="container">
       <section className="page-open">
-        <h1>Contact</h1>
+        <h1>Write to us</h1>
+        <p className="address">
+          <a href="mailto:research@unkad.com">research@unkad.com</a>
+        </p>
         <div className="prose">
           <p>
             For research collaborations, replications, funding, or adapting Qor to another

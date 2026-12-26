@@ -43,11 +43,11 @@ export default function ArticlesIndexPage() {
         <ul className="article-list">
           {articles.map((article) => (
             <li key={article.slug}>
-              <time dateTime={article.date}>{shortDate(article.date)}</time>
+              <h2>
+                <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+              </h2>
               <div>
-                <h2>
-                  <Link href={`/articles/${article.slug}`}>{article.title}</Link>
-                </h2>
+                <time dateTime={article.date}>{shortDate(article.date)}</time>
                 <p>{dek(article.description)}</p>
               </div>
             </li>

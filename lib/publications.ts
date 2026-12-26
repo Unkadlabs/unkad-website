@@ -10,8 +10,10 @@
 export type NoteFigure = {
   // `bad` marks counts where a full bar is the failure, and draws it in rust
   // instead of ink.
+  // `failed` names the other bars where they failed rather than did not happen.
+  // They are then drawn full, in rust, with their own number.
   // `value` replaces the printed number when the stubs are the count.
-  rows: { label: string; on: number; of: number; tone?: 'bad'; value?: string }[];
+  rows: { label: string; on: number; of: number; tone?: 'bad'; failed?: string; value?: string }[];
   unit: string; // what one bar stands for, in plain words
 };
 

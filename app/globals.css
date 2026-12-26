@@ -319,9 +319,7 @@ main:focus {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 48px;
-  align-items: start;
+  gap: clamp(48px, 6vw, 88px);
 }
 
 .footer-brand {
@@ -340,12 +338,21 @@ main:focus {
 
 .footer-nav {
   display: flex;
-  gap: 72px;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px clamp(16px, 6vw, 48px);
 }
 
 .footer-nav ul {
   list-style: none;
   padding: 0;
+}
+
+.footer-nav ul:first-child {
+  font-size: clamp(2.1rem, 5vw, 4.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-weight: 620;
 }
 
 .footer-nav a {
@@ -356,11 +363,10 @@ main:focus {
 }
 
 .footer-nav a:hover {
-  text-decoration: underline;
+  color: var(--teal);
 }
 
 .footer-base {
-  grid-column: 1 / -1;
   color: var(--ink-soft);
   font-size: var(--text-s);
 }
@@ -400,7 +406,7 @@ main:focus {
   font-size: clamp(2.9rem, min(8.8vw, 14.5svh), 8.1rem);
   line-height: 0.93;
   letter-spacing: -0.052em;
-  margin-left: -0.03em;
+  margin-left: -0.05em;
 }
 
 .scene h2 {
@@ -641,6 +647,12 @@ button.btn {
 
 p.method {
   max-width: 50rem;
+}
+
+/* Narrower, but still starting at the page margin like everything else. */
+p.container.method {
+  max-width: none;
+  padding-inline: var(--side) max(var(--side), calc(100% - var(--side) - 50rem));
 }
 
 .method-body > * + * {
@@ -987,51 +999,6 @@ p.method {
 
 /* ---- home, below the scenes --------------------------------------------------- */
 
-.plain {
-  margin-top: clamp(120px, 17vw, 260px);
-}
-
-.plain > h2 {
-  font-size: clamp(2.1rem, 5vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.042em;
-  max-width: 16em;
-}
-
-.plain > * + * {
-  margin-top: clamp(36px, 5vw, 72px);
-}
-
-.index {
-  list-style: none;
-  padding: 0;
-}
-
-.index li {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 10px clamp(32px, 6vw, 88px);
-}
-
-.index li + li {
-  margin-top: clamp(40px, 4.4vw, 64px);
-}
-
-.index h3 {
-  font-size: clamp(1.5rem, 2.5vw, 2.3rem);
-  line-height: 1.1;
-  letter-spacing: -0.026em;
-}
-
-.index h3 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.index h3 a:hover {
-  color: var(--teal);
-}
-
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1056,129 +1023,380 @@ p.method {
   text-decoration: none;
 }
 
-.corpus {
-  container-type: inline-size;
+/* ---- acts: one idea at full size ---------------------------------------------- */
+
+.giant {
+  font-size: clamp(2.7rem, 7.4vw, 7.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
 }
 
-.corpus-count {
-  font-size: min(18rem, 27cqi);
-  line-height: 0.86;
-  letter-spacing: -0.065em;
-  font-weight: 620;
-  margin-left: -0.03em;
+.act {
+  margin-top: clamp(130px, 17vw, 260px);
 }
 
-.corpus-line {
-  height: 14px;
-  margin: 30px 0 14px;
-  background: linear-gradient(var(--stub), var(--stub)) bottom / 100% 3px no-repeat;
+.act > * + *,
+.act > .two {
+  margin-top: clamp(32px, 4.4vw, 64px);
 }
 
-.corpus-line i {
-  display: block;
+.act > h2 + .meta {
+  margin-top: 20px;
+}
+
+/* Letters carry blank space on their left that grows with the type. At these
+   sizes it would set titles visibly inside the margin, so they hang into it. */
+.giant,
+.finding h3,
+.big-list h3,
+.article-list h2,
+.article-head h1,
+.address,
+.scene .sentence {
+  position: relative;
+  left: -0.045em;
+}
+
+.split > h2,
+.field-read p[lang],
+.footer-nav ul:first-child {
+  position: relative;
+  left: -0.034em;
+}
+
+/* A finding across the whole screen. */
+.wall {
+  --row: clamp(76px, calc((100svh - 20rem) / var(--rows) - 62px), 500px);
+  overflow-x: clip;
+}
+
+.wall.is-low {
+  --row: clamp(58px, calc(27svh / var(--rows)), 200px);
+}
+
+.wall-row + .wall-row {
+  margin-top: 26px;
+}
+
+.wall-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--side) 8px;
+  font-size: var(--text-l);
+  line-height: 1.3;
+}
+
+.wall-plot {
+  position: relative;
+  height: var(--row);
+  container-type: size;
+}
+
+.wall-bars {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  gap: clamp(1px, calc(13vw / var(--of)), 4px); /* wider gaps would cut the white numbers apart */
+}
+
+.wall-bars i {
+  flex: 1;
+  height: 5px;
+  background: var(--stub);
+}
+
+.wall-bars .on {
   height: 100%;
   background: var(--ink);
 }
 
-.corpus figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
+.wall-bars.is-bad .on,
+.wall-bars .is-bad {
+  background: var(--rust);
 }
 
-/* ---- research notes ----------------------------------------------------------- */
-
-.notes {
-  margin-top: 48px;
-  display: grid;
-  gap: 64px;
+.wall-number {
+  position: absolute;
+  top: 0;
+  left: max(calc(var(--side) - 0.05em), calc(var(--edge) * 1% + clamp(12px, 2vw, 34px)));
+  font-size: min(94cqh, 21cqw, 21rem);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  font-weight: 620;
+  pointer-events: none;
 }
 
-.note {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 20px clamp(32px, 6vw, 88px);
-  align-items: start;
-  scroll-margin-top: 24px;
+.wall-number.is-inside {
+  left: auto;
+  right: calc((100 - var(--edge)) * 1% + clamp(12px, 2vw, 34px));
+  top: 7cqh;
+  color: var(--white);
 }
 
-.note h3 a {
+.wall figcaption {
+  padding: 16px var(--side) 0;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+/* The bars rise from left to right as the reader scrolls them into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wall-row {
+      view-timeline: --wall block;
+    }
+
+    .wall-bars {
+      animation: rise linear both;
+      animation-timeline: --wall;
+      animation-range: entry 10% cover 32%;
+    }
+
+    /* An article opens on its wall, so there it rises once, on load. */
+    .article-head .wall-bars {
+      animation: rise 900ms cubic-bezier(0.3, 0, 0.2, 1) 120ms both;
+      animation-timeline: auto;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    clip-path: polygon(0 calc(100% - 5px), 100% calc(100% - 5px), 100% 100%, 0 100%);
+  }
+
+  50% {
+    clip-path: polygon(0 0, 100% calc(100% - 5px), 100% 100%, 0 100%);
+  }
+
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.finding {
+  scroll-margin-top: 32px;
+}
+
+.act > .finding + .finding {
+  margin-top: clamp(110px, 14vw, 210px);
+}
+
+.act > .finding.is-low + .finding {
+  margin-top: clamp(84px, 9vw, 140px);
+}
+
+.finding h3 {
+  font-size: clamp(2.1rem, 5.6vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.finding.is-low h3 {
+  font-size: clamp(1.8rem, 4vw, 4rem);
+}
+
+.finding h3 a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.note h3 a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+.finding h3 a:hover {
+  color: var(--teal);
 }
 
-.note-finding {
-  margin-top: 10px;
-  max-width: var(--measure);
+.finding .wall {
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+.finding-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px clamp(32px, 6vw, 88px);
+  margin-top: 28px;
+}
+
+.finding-foot > p {
+  font-size: var(--text-l);
+  line-height: 1.45;
+  max-width: 44rem;
 }
 
 .note-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 24px;
-  margin-top: 14px;
   color: var(--ink-soft);
   font-size: var(--text-s);
 }
 
-.note details {
+.finding details {
   margin-top: 12px;
   font-size: var(--text-s);
 }
 
-.note-figure {
-  display: grid;
-  gap: 18px;
+/* ---- the corpus against its goal ------------------------------------------------ */
+
+.field {
+  margin-top: clamp(90px, 11vw, 170px);
 }
 
-.note-row-label {
+.field-track {
+  height: 280svh;
+}
+
+.field-view {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: var(--text-s);
-  line-height: 1.35;
-  align-items: flex-end;
-  margin-bottom: 8px;
+  flex-direction: column;
+  padding-top: clamp(16px, 2.4vw, 34px);
 }
 
-.note-row-label b {
-  font-size: 2.6rem;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  font-weight: 620;
+.field-view > .container {
+  width: 100%;
 }
 
-.tally {
+.field-top {
   display: grid;
-  grid-template-columns: repeat(var(--of), minmax(0, 12px));
-  gap: clamp(0.5px, calc(90px / var(--of)), 5px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  gap: 12px clamp(24px, 4vw, 64px);
   align-items: end;
-  height: 44px;
 }
 
-.tally i {
-  height: 5px;
+.field-count {
+  font-size: min(13.6vw, 29svh, 11.6rem);
+  line-height: 0.84;
+  letter-spacing: -0.07em;
+  font-weight: 620;
+  margin-left: -0.04em;
+}
+
+.field-title {
+  font-size: var(--text-l);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 680;
+}
+
+.field-top .say {
+  font-size: 1.08rem;
+  min-height: 11.4rem;
+}
+
+.field-top .say .actions {
+  min-height: 50px;
+  margin-top: 10px;
+}
+
+.field-read {
+  display: flex;
+  align-items: center;
+  min-height: calc(2.3em + 28px);
+  padding-block: 14px;
+  font-size: clamp(1.5rem, min(3.5vw, 5.6svh), 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  font-weight: 620;
+  color: var(--teal);
+}
+
+.field canvas {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* ---- one bar a day ----------------------------------------------------------------- */
+
+.year-say {
+  min-height: clamp(15rem, 24vw, 22rem);
+}
+
+.year-date {
+  font-size: clamp(3.4rem, 13vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  font-weight: 620;
+  margin-left: -0.04em;
+  color: var(--teal);
+}
+
+.year-say ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 26px;
+  font-size: clamp(1.25rem, 2vw, 1.9rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.act > .year {
+  margin-top: clamp(40px, 5vw, 80px);
+}
+
+.year-bars {
+  position: relative;
+  height: clamp(180px, 34svh, 360px);
+}
+
+.year-bars > div {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  gap: clamp(0.6px, 0.16vw, 3px);
+}
+
+.year-bars i {
+  flex: 1;
+  height: 6px;
   background: var(--stub);
 }
 
-.tally .on {
+.year-bars .on,
+.year-bars .is-here {
   height: 100%;
   background: var(--ink);
 }
 
-.tally.is-bad .on {
-  background: var(--rust);
+.year-bars .is-here {
+  background: var(--teal);
 }
 
-.note-figure figcaption {
-  color: var(--ink-soft);
+.year-bars input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.year-bars:has(input:focus-visible) {
+  outline: 4px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.year-months {
+  position: relative;
+  height: 2.4em;
+  margin-top: 8px;
   font-size: var(--text-s);
-  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.year-months span {
+  position: absolute;
 }
 
 /* ---- inner pages ---------------------------------------------------------------- */
@@ -1192,17 +1410,23 @@ p.method {
 
 .page-open h1 {
   grid-column: 1 / -1;
-  font-size: clamp(3.2rem, 9.4vw, 9rem);
-  line-height: 0.94;
+  font-size: clamp(3.1rem, 10.4vw, 10.6rem);
+  line-height: 0.9;
   letter-spacing: -0.055em;
   margin-left: -0.04em;
 }
 
-.page-open .prose {
-  grid-column: 2;
+.page-open h1.is-wide {
+  font-size: min(12.7vw, 11.2rem);
+  white-space: nowrap;
+}
+
+.page-open .address {
+  grid-column: 1 / -1;
 }
 
 .page-open .prose {
+  grid-column: 2;
   font-size: var(--text-l);
   line-height: 1.48;
 }
@@ -1275,39 +1499,51 @@ p.method {
   max-width: var(--measure);
 }
 
-.flow {
-  counter-reset: step;
+.big-list {
   list-style: none;
   padding: 0;
 }
 
-.flow li {
-  counter-increment: step;
-  position: relative;
-  padding: 0 0 30px 56px;
-  max-width: calc(var(--measure) + 56px);
-}
-
-.flow li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 32px;
-  height: 32px;
-  background: var(--ink);
-  color: var(--white);
-  font-weight: 680;
+.big-list li {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 10px clamp(32px, 6vw, 88px);
+  align-items: baseline;
 }
 
-.flow li:last-child {
-  padding-bottom: 0;
+.big-list li + li {
+  margin-top: clamp(34px, 4.4vw, 68px);
 }
 
-.flow-actor {
-  font-weight: 680;
+.big-list h3 {
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.042em;
+}
+
+.big-list small {
+  font-size: 0.42em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+
+.big-list.is-counted {
+  counter-reset: step;
+}
+
+.big-list.is-counted h3 {
+  counter-increment: step;
+  padding-left: 1.15em;
+  text-indent: -1.15em;
+}
+
+.big-list.is-counted h3::before {
+  content: counter(step);
+  display: inline-block;
+  width: 1.15em;
+  text-indent: 0;
+  color: #8a867e;
 }
 
 .article-list {
@@ -1315,24 +1551,14 @@ p.method {
   padding: 0;
 }
 
-.article-list li {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 6px clamp(32px, 6vw, 88px);
-}
-
 .article-list li + li {
-  margin-top: 52px;
-}
-
-.article-list time {
-  color: var(--ink-soft);
-  padding-top: 5px;
+  margin-top: clamp(48px, 6vw, 92px);
 }
 
 .article-list h2 {
-  font-size: var(--h3);
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 5vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.044em;
 }
 
 .article-list h2 a {
@@ -1341,13 +1567,18 @@ p.method {
 }
 
 .article-list h2 a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+  color: var(--teal);
 }
 
-.article-list li p {
-  margin-top: 8px;
-  max-width: var(--measure);
+.article-list li > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, var(--measure));
+  gap: 4px 24px;
+  margin-top: 18px;
+}
+
+.article-list time {
+  color: var(--ink-soft);
 }
 
 .article-list + .meta {
@@ -1393,7 +1624,7 @@ td.num {
 .article-shell {
   max-width: calc(var(--page) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(28px, 4vw, 56px) var(--gutter) 0;
+  padding: clamp(48px, 6vw, 88px) var(--gutter) 0;
   display: grid;
   grid-template-columns: minmax(0, 42rem) minmax(0, 17rem);
   justify-content: space-between;
@@ -1401,28 +1632,30 @@ td.num {
 }
 
 .article-head {
-  grid-column: 1 / -1;
-}
-
-.article-head.has-figure {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: 36px clamp(40px, 7vw, 104px);
-  align-items: end;
+  padding-top: clamp(20px, 3vw, 44px);
 }
 
 .article-head h1 {
-  font-size: clamp(2.3rem, 5vw, 4.8rem);
-  line-height: 1;
-  letter-spacing: -0.042em;
-  max-width: 17em;
+  font-size: clamp(2.5rem, 6.7vw, 7.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.052em;
+}
+
+.article-head .wall {
+  --row: clamp(68px, calc((100svh - 26rem) / var(--rows) - 62px), 420px);
+  margin-top: clamp(26px, 3.4vw, 48px);
+}
+
+.article-open {
+  margin-top: clamp(32px, 4vw, 56px);
 }
 
 .article-dek {
-  margin-top: 22px;
-  font-size: var(--text-l);
-  line-height: 1.46;
-  max-width: 42rem;
+  font-size: clamp(1.25rem, 2.1vw, 1.95rem);
+  line-height: 1.34;
+  letter-spacing: -0.014em;
+  max-width: 34em;
+  margin-bottom: 20px;
 }
 
 .article-main {
@@ -1538,6 +1771,20 @@ td.num {
 
 /* ---- narrow screens ----------------------------------------------------------------------- */
 
+@media (max-width: 1100px) {
+  .field-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field-count {
+    font-size: min(24vw, 20svh);
+  }
+
+  .field-top .say {
+    min-height: 8.6rem;
+  }
+}
+
 @media (max-width: 860px) {
   .tagline {
     display: none;
@@ -1552,7 +1799,8 @@ td.num {
 
   .scene-bar,
   .words,
-  .index li,
+  .big-list li,
+  .finding-foot,
   .two {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1577,10 +1825,7 @@ td.num {
   }
 
   .page-open,
-  .split,
-  .note,
-  .article-list li,
-  .article-head.has-figure {
+  .split {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1605,12 +1850,8 @@ td.num {
     position: static;
   }
 
-  .note-figure {
-    max-width: 30rem;
-  }
-
-  .footer-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .field-top .say {
+    min-height: 0;
   }
 }
 
@@ -1681,9 +1922,30 @@ td.num {
     width: 12px;
   }
 
-  .corpus figcaption {
-    font-size: var(--text-s);
+  .field-top .say {
+    font-size: 1rem;
+    min-height: 13.4rem;
   }
+
+  .field-top .say p + .actions {
+    margin-top: 6px;
+  }
+
+  .field-read {
+    font-size: 1.42rem;
+    min-height: calc(3.3em + 16px);
+    padding-block: 8px;
+  }
+
+  .article-list li > div {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+  }
+
+  .wall-label {
+    font-size: 1rem;
+  }
+
   .site-header .container {
     min-height: 72px;
   }

@@ -3,6 +3,7 @@
 //
 //   lib/lab/judge.json    sentences and model answers from Unkadlabs/qor-hubi-floor
 //   public/lab/words.json word counts from the released Qor corpus (CC BY-SA 4.0)
+//   public/lab/sentences.json the sentences a visitor can read in the corpus scene
 //
 //   node scripts/build-lab-data.mjs <qor-hubi-floor dir> <sentences.jsonl>
 //
@@ -24,6 +25,18 @@ const PICKED = [
   122, 124, 125, 132, 136, 137, 141, 142, 145, 146, 147, 150, 152, 153, 154, 155, 156, 162,
   164, 165, 166, 168, 169, 170, 171, 175, 176, 179, 180, 182, 187, 188, 189, 191, 192, 193,
   195, 196, 198,
+];
+// Rows of the release that can be read in the corpus scene, by row number. They
+// stand alone, are short enough to set large, and leave out religion, politics,
+// death and private people. The text is copied as released, never edited.
+const READABLE = [
+  13, 117, 145, 164, 169, 188, 195, 206, 209, 250, 264, 317, 318, 398, 687, 706, 711, 723, 727, 729,
+  744, 750, 807, 812, 872, 1015, 1016, 1057, 1072, 1086, 1096, 1128, 1131, 1151, 1153, 1158, 1172,
+  1197, 1408, 1412, 1414, 1419, 1751, 1752, 1753, 1754, 1756, 1758, 1761, 1762, 1763, 1764, 1767,
+  1768, 1770, 1771, 1773, 1776, 1778, 1798, 1799, 1922, 1961, 1969, 1980, 2088, 2092, 2123, 2124,
+  2199, 2327, 2394, 2463, 2465, 2494, 2498, 2514, 2518, 2521, 2524, 2557, 2587, 2745, 2749, 2822,
+  2824, 2827, 2830, 2869, 3029, 3030, 3044, 3045, 3046, 3047, 3054, 3055, 3056, 3057, 3058, 3080,
+  3084, 3085, 3257, 3269, 3270, 3277, 3281, 3444, 3620,
 ];
 const MODELS = ['gemma2-9b', 'llama3.1-8b', 'qwen2.5-7b'];
 
@@ -67,6 +80,7 @@ for (const [w] of words) {
   if (top.length) follow[w] = top;
 }
 writeFileSync('public/lab/words.json', JSON.stringify({ sentences: rows.length, words, next: follow }));
+writeFileSync('public/lab/sentences.json', JSON.stringify(READABLE.map((n) => [n, rows[n].text_so.trim()])));
 const score = (ids, m) =>
   ids.filter((id) => (answers[m].get(id).answer === 'Yes') === id.endsWith('real')).length / ids.length;
 const both = (ns) => ns.flatMap((n) => [`so-${n}-real`, `so-${n}-shuf`]);

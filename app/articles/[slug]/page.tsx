@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import NoteFigure from '@/components/NoteFigure';
+import Wall from '@/components/Wall';
 import { getAllArticles, getArticle, longDate } from '@/lib/articles';
 import { publications } from '@/lib/publications';
 
@@ -78,7 +78,7 @@ export default async function ArticlePage({ params }: Props) {
   };
 
   return (
-    <div className="article-shell">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -88,9 +88,10 @@ export default async function ArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <header className={pub ? 'article-head has-figure' : 'article-head'}>
-        <div>
-          <h1>{article.title}</h1>
+      <header className="article-head">
+        <h1 className="container">{article.title}</h1>
+        {pub && <Wall figure={pub.figure} />}
+        <div className="container article-open">
           <p className="article-dek">{article.description}</p>
           <p className="note-meta">
             <span>{noteNo ? `Research note ${noteNo}, not peer reviewed` : 'Essay'}</span>
@@ -98,9 +99,9 @@ export default async function ArticlePage({ params }: Props) {
             <span>{article.readingMinutes} min read</span>
           </p>
         </div>
-        {pub && <NoteFigure figure={pub.figure} />}
       </header>
 
+      <div className="article-shell">
       <aside className="article-side">
         <div className="article-side-inner">
           {article.headings.length > 1 && (
@@ -149,7 +150,7 @@ export default async function ArticlePage({ params }: Props) {
           </p>
         </footer>
       </article>
-
-    </div>
+      </div>
+    </>
   );
 }
