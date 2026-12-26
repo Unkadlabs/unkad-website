@@ -116,9 +116,10 @@ export function getArticle(slug: string): Article {
   };
 }
 
-// "Jul 2026" for the index margin.
+// "19 Jul 2026" for lists.
 export function shortDate(iso: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
     month: 'short',
     year: 'numeric',
     timeZone: 'UTC',

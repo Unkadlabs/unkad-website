@@ -1,11 +1,11 @@
-// Per-article social card, generated at build time from the article's
-// frontmatter. When the article sets a `hook` (a focal stat like "100 to 16")
-// the card leads with it, because a research result is more arresting in a feed
-// than a title. Otherwise the title carries the card. No per-article design work.
+
+// Per-article social card, generated at build time. A research note shows its
+// finding as bars (from lib/publications.ts); an essay lets the title carry it.
 
 import { ImageResponse } from 'next/og';
-import { getAllArticles, getArticle, longDate } from '@/lib/articles';
-import { OG_SIZE, OG_COLORS, ogFonts, OgMark } from '@/lib/og';
+import { getAllArticles, getArticle } from '@/lib/articles';
+import { publications } from '@/lib/publications';
+import { OG_SIZE, OG_COLORS, ogFonts, OgBars, OgMark } from '@/lib/og';
 
 export const dynamic = 'force-static';
 export const alt = 'Unkad Labs article';
@@ -16,20 +16,13 @@ export function generateStaticParams() {
   return getAllArticles().map((article) => ({ slug: article.slug }));
 }
 
+const WIDTH = 1056; // card width inside the padding
+
 export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = getArticle(slug);
-  const hasHook = Boolean(article.hook);
-
-  // With a hook the title is a supporting line, so it can run smaller. Without
-  // one the title is the hero and scales to its length.
-  const titleSize = hasHook
-    ? article.title.length > 48
-      ? 40
-      : 46
-    : article.title.length > 55
-      ? 58
-      : 70;
+  const figure = publications.find((p) => p.slug === slug)?.figure;
+  const compact = (figure?.rows.length ?? 0) > 2;
 
   return new ImageResponse(
     (
@@ -40,131 +33,62 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: 72,
+          padding: '52px 72px 48px',
           backgroundColor: OG_COLORS.bg,
-          // Depth: a soft teal glow from the lower left, so the card is not a
-          // flat rectangle in the feed.
-          backgroundImage:
-            'radial-gradient(900px 600px at 8% 108%, rgba(77,182,165,0.18), rgba(20,19,18,0) 60%)',
-          fontFamily: 'Literata',
+          color: OG_COLORS.ink,
+          fontFamily: 'Atkinson Next',
         }}
       >
-        {/* Eyebrow: mark, wordmark, and topic chips */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            <OgMark size={48} />
-            <div
-              style={{
-                display: 'flex',
-                fontSize: 27,
-                color: OG_COLORS.muted,
-                letterSpacing: '0.02em',
-              }}
-            >
-              Unkad Labs
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: 12 }}>
-            {article.topics.slice(0, 3).map((topic) => (
-              <div
-                key={topic}
-                style={{
-                  display: 'flex',
-                  fontSize: 20,
-                  color: OG_COLORS.accent,
-                  border: '1px solid rgba(77,182,165,0.4)',
-                  borderRadius: 999,
-                  padding: '6px 18px',
-                }}
-              >
-                {topic}
-              </div>
-            ))}
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', fontSize: 28, fontWeight: 700 }}>
+          <OgMark size={42} />
+          <div style={{ display: 'flex', marginLeft: 15 }}>Unkad Labs</div>
         </div>
-
-        {/* Hero */}
-        {hasHook ? (
+        <div
+          style={{
+            display: 'flex',
+            fontSize: !figure ? 92 : compact || article.title.length > 55 ? 54 : 66,
+            fontWeight: 700,
+            letterSpacing: '-0.025em',
+            lineHeight: 1.08,
+            maxWidth: 1000,
+            textWrap: 'balance',
+          }}
+        >
+          {article.title}
+        </div>
+        {figure ? (
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div
-              style={{
-                display: 'flex',
-                fontSize: 150,
-                fontWeight: 700,
-                color: OG_COLORS.accent,
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
-              }}
-            >
-              {article.hook}
-            </div>
-            {article.hookLabel ? (
-              <div
-                style={{
-                  display: 'flex',
-                  fontSize: 28,
-                  color: OG_COLORS.muted,
-                  maxWidth: 980,
-                  marginTop: 18,
-                }}
-              >
-                {article.hookLabel}
-              </div>
-            ) : null}
-            <div
-              style={{
-                display: 'flex',
-                fontSize: titleSize,
-                fontWeight: 700,
-                color: OG_COLORS.text,
-                letterSpacing: '-0.01em',
-                lineHeight: 1.15,
-                maxWidth: 1010,
-                marginTop: 26,
-              }}
-            >
-              {article.title}
-            </div>
+            {figure.rows.map((r) => {
+              return (
+                <div
+                  key={r.label}
+                  style={{ display: 'flex', flexDirection: 'column', marginBottom: compact ? 9 : 16 }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      fontSize: compact ? 20 : 24,
+                      marginBottom: compact ? 4 : 8,
+                    }}
+                  >
+                    <div style={{ display: 'flex' }}>{r.label}</div>
+                    <div style={{ display: 'flex', fontWeight: 700, marginLeft: 12 }}>{r.value ?? `${r.on}`}</div>
+                  </div>
+                  <OgBars
+                    on={r.on}
+                    of={r.of}
+                    width={WIDTH}
+                    height={compact ? 34 : figure.rows.length === 1 ? 130 : 70}
+                    bad={r.tone === 'bad'}
+                  />
+                </div>
+              );
+            })}
+            <div style={{ display: 'flex', fontSize: 21, color: OG_COLORS.soft }}>{figure.unit}</div>
           </div>
         ) : (
-          <div
-            style={{
-              display: 'flex',
-              fontSize: titleSize,
-              fontWeight: 700,
-              color: OG_COLORS.text,
-              letterSpacing: '-0.01em',
-              lineHeight: 1.15,
-              maxWidth: 1010,
-            }}
-          >
-            {article.title}
-          </div>
+          <div style={{ display: 'flex', fontSize: 28, color: OG_COLORS.soft }}>unkad.com</div>
         )}
-
-        {/* Footer with an accent rule */}
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div
-            style={{
-              display: 'flex',
-              height: 3,
-              width: 96,
-              backgroundColor: OG_COLORS.accent,
-              marginBottom: 18,
-            }}
-          />
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontSize: 26,
-            }}
-          >
-            <div style={{ color: OG_COLORS.muted, display: 'flex' }}>{longDate(article.date)}</div>
-            <div style={{ color: OG_COLORS.text, display: 'flex' }}>unkad.com</div>
-          </div>
-        </div>
       </div>
     ),
     { ...OG_SIZE, fonts: ogFonts() }

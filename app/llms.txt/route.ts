@@ -33,7 +33,7 @@ Key facts: founded 2026; founder-led with a volunteer community of Somali-speaki
 ${notes}
 
 ## Data
-- [Qor Af-Soomaali](${BASE}/platform): how the corpus is built — consent, two-tier validation, provenance pipeline, release history
+- [Qor Af-Soomaali](${BASE}/platform): how the corpus is built: consent, two-tier validation, provenance pipeline, release history
 - [Dataset downloads](https://huggingface.co/datasets/unkadlabs/qor-af-soomaali): versioned JSONL releases on Hugging Face
 - [SomaliBench leaderboard](https://huggingface.co/spaces/unkadlabs/somalibench): live English-vs-Somali refusal rates
 - [Contribute (Somali speakers)](https://qor.unkad.com): write, translate, or validate Somali

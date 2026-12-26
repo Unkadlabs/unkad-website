@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Section from '@/components/Section';
 import LiveStats from '@/components/LiveStats';
 import { CURRENT_RELEASE, RELEASES } from '@/lib/release';
 
@@ -87,7 +88,7 @@ const MODES = [
   {
     so: 'Qor',
     en: 'Write',
-    what: 'Contributors respond to prompts about everyday life — stories, instructions, dialogues, opinions — or write on a topic of their own. These are the registers of Somali that never made it onto the web.',
+    what: 'Contributors respond to prompts about everyday life (stories, instructions, dialogues, opinions) or write on a topic of their own. These are the registers of Somali that never made it onto the web.',
   },
   {
     so: 'Turjun',
@@ -135,45 +136,36 @@ export default function PlatformPage() {
         <h1 lang="so">Qor Af-Soomaali</h1>
         <div className="prose">
           <p>
-            <span lang="so">Qor Af-Soomaali</span> — write Somali — is the data program behind
+            <span lang="so">Qor Af-Soomaali</span>, which means &ldquo;write Somali&rdquo;, is the data program behind
             our evaluation research: a community platform where Somali speakers write,
             translate, transcribe, and validate the language, and a versioned open dataset
             built from what they make. It exists because safety evaluation has to be built out
             of language, and for Somali that language had to be created, not scraped.
           </p>
         </div>
-        <div className="action-row">
+        <div className="actions">
           <a className="btn" href="https://qor.unkad.com">
             Contribute on qor.unkad.com
           </a>
           <a
-            className="action-link"
             href="https://huggingface.co/datasets/unkadlabs/qor-af-soomaali"
           >
-            Download the current release →
+            Download the current release
           </a>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="h-live">
-        <h2 className="section-head" id="h-live">
-          The corpus today
-        </h2>
-        <div style={{ marginTop: 'var(--s5)' }}>
-          <LiveStats version={CURRENT_RELEASE} />
-          <p className="ledger-note">
+      <Section id="h-live" title="The corpus today">
+        <LiveStats />
+          <p className="meta">
             Counts update live from the platform. A sentence is counted once two independent
             community validators accept it; releases additionally require linguist
             verification.
           </p>
-        </div>
-      </section>
+      </Section>
 
-      <section className="section" aria-labelledby="h-provenance">
-        <h2 className="section-head" id="h-provenance">
-          How a sentence earns its place
-        </h2>
-        <ol className="flow" style={{ marginTop: 'var(--s5)' }}>
+      <Section id="h-provenance" title="How a sentence earns its place">
+        <ol className="flow">
           <li>
             <div>
               <span className="flow-actor">A contributor writes.</span>
@@ -224,29 +216,23 @@ export default function PlatformPage() {
             </div>
           </li>
         </ol>
-      </section>
+      </Section>
 
-      <section className="section" aria-labelledby="h-modes">
-        <h2 className="section-head" id="h-modes">
-          Four ways to contribute
-        </h2>
-        <ul className="facts" style={{ marginTop: 'var(--s5)' }}>
+      <Section id="h-modes" title="Four ways to contribute">
+        <dl className="rows">
           {MODES.map((m) => (
-            <li key={m.so}>
-              <span className="k">
-                <strong lang="so">{m.so}</strong> · {m.en}
-              </span>
-              <span>{m.what}</span>
-            </li>
+            <div key={m.so}>
+<dt>
+                <span lang="so">{m.so}</span> ({m.en.toLowerCase()})
+              </dt>
+<dd>{m.what}</dd>
+</div>
           ))}
-        </ul>
-      </section>
+        </dl>
+      </Section>
 
-      <section className="section" aria-labelledby="h-record">
-        <h2 className="section-head" id="h-record">
-          What a released record looks like
-        </h2>
-        <div className="prose" style={{ marginTop: 'var(--s5)' }}>
+      <Section id="h-record" title="What a released record looks like">
+        <div className="prose">
           <p>
             Field names below are the dataset&rsquo;s actual schema. The values shown are
             illustrative; every real record carries a known author, a consent record, and its
@@ -256,13 +242,10 @@ export default function PlatformPage() {
         <pre style={{ marginTop: 'var(--s4)', maxWidth: '46rem' }}>
           <code>{RECORD_EXAMPLE}</code>
         </pre>
-      </section>
+      </Section>
 
-      <section className="section" aria-labelledby="h-consent">
-        <h2 className="section-head" id="h-consent">
-          Consent and governance
-        </h2>
-        <div className="prose" style={{ marginTop: 'var(--s5)' }}>
+      <Section id="h-consent" title="Consent and governance">
+        <div className="prose">
           <p>
             Nobody&rsquo;s words enter the corpus without their knowledge. Consent is collected
             before contribution, not after; credit is the contributor&rsquo;s choice; and
@@ -280,13 +263,10 @@ export default function PlatformPage() {
             open so that any language community can deploy it.
           </p>
         </div>
-      </section>
+      </Section>
 
-      <section className="section" aria-labelledby="h-releases">
-        <h2 className="section-head" id="h-releases">
-          Release history
-        </h2>
-        <div className="table-scroll" style={{ marginTop: 'var(--s5)' }}>
+      <Section id="h-releases" title="Release history">
+        <div className="table-scroll">
           <table>
             <thead>
               <tr>
@@ -303,35 +283,31 @@ export default function PlatformPage() {
                   <td>{r.date}</td>
                   <td className="num">{r.records}</td>
                   <td>
-                    {r.version === CURRENT_RELEASE ? 'Current release' : ''}
-                    {r.version === CURRENT_RELEASE && r.notes ? ' · ' : ''}
                     {r.notes}
+                    {r.version === CURRENT_RELEASE ? ' (current release)' : ''}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="meta" style={{ marginTop: 'var(--s4)' }}>
+        <p className="meta">
           All releases:{' '}
           <a href="https://huggingface.co/datasets/unkadlabs/qor-af-soomaali">
             huggingface.co/datasets/unkadlabs/qor-af-soomaali
           </a>
         </p>
-      </section>
+      </Section>
 
-      <section className="section" aria-labelledby="h-partner">
-        <h2 className="section-head" id="h-partner">
-          Working with the program
-        </h2>
-        <div className="prose" style={{ marginTop: 'var(--s5)' }}>
+      <Section id="h-partner" title="Working with the program">
+        <div className="prose">
           <p>
             Universities, schools, and organizations that want to bring their community onto
-            Qor — or take the platform to another language — should{' '}
+            Qor, or take the platform to another language, should{' '}
             <Link href="/contact">get in touch</Link>.
           </p>
         </div>
-      </section>
+      </Section>
     </div>
   );
 }

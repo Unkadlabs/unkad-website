@@ -1,5 +1,5 @@
 /* The Unkad mark.
-   A "U" assembled from seven square cells: unug (cell, unit) building
+   A "U" assembled from seven cells: unug (cell, unit) building
    unkad (creation from nothing). The single accent-colored cell is the
    seed; when animated, the mark assembles outward from it, bottom-up.
    Cells are ordered by animation sequence: seed first. */
@@ -38,6 +38,7 @@ export default function UnkadMark({ size = 20, className = '', animated = false 
           y={cell.y}
           width={24}
           height={24}
+          rx={6}
           style={animated ? { animationDelay: `${i * 90}ms` } : undefined}
         />
       ))}

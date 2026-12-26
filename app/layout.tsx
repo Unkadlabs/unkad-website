@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F7F6F1',
+  themeColor: '#FCFBF8',
 };
 
 // Organization structured data for search engines.
@@ -115,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link
           rel="preload"
-          href="/fonts/SourceSans3VF-Upright.woff2"
+          href="/fonts/AtkinsonNext-Upright.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

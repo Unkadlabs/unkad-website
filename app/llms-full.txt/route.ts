@@ -47,7 +47,7 @@ export async function GET() {
   });
 
   const body =
-    `# Unkad Labs — all published writing\n\n` +
+    `# Unkad Labs: all published writing\n\n` +
     `> Independent AI research lab: does AI safety survive a change of language? ` +
     `This file contains every research note and essay in full. ` +
     `Site: ${BASE} · Map: ${BASE}/llms.txt · Data: https://huggingface.co/unkadlabs\n\n---\n\n` +

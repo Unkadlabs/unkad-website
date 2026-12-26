@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getAllArticles, longDate } from '@/lib/articles';
-import { publications } from '@/lib/publications';
+import { getAllArticles, shortDate } from '@/lib/articles';
 
 export const metadata: Metadata = {
   title: 'Articles',
@@ -40,36 +39,23 @@ export default function ArticlesIndexPage() {
         </div>
       </section>
 
-      <section className="section" aria-label="All articles">
-        <div>
-          {articles.map((article) => {
-            const pub = publications.find((p) => p.slug === article.slug);
-            const noteNo = pub
-              ? String(publications.length - publications.indexOf(pub)).padStart(2, '0')
-              : null;
-            return (
-              <article className="index-entry" key={article.slug}>
-                <div className="record-rail">
-                  <span className="record-id">{pub ? `Note ${noteNo}` : 'Lab essay'}</span>
-                  <time dateTime={article.date}>{longDate(article.date)}</time>
-                </div>
-                <div>
-                  <h2 className="index-title">
-                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
-                  </h2>
-                  <p className="index-dek">{dek(article.description)}</p>
-                  <p className="index-meta">
-                    {article.topics.length > 0 && <>{article.topics.join(' / ')} · </>}
-                    {pub ? 'Research note' : 'Essay'}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        <p className="meta" style={{ marginTop: 'var(--s4)' }}>
-          Research notes also live on the <Link href="/research">research page</Link>, with
-          BibTeX and artifacts.
+      <section className="wide" aria-label="All articles">
+        <ul className="article-list">
+          {articles.map((article) => (
+            <li key={article.slug}>
+              <time dateTime={article.date}>{shortDate(article.date)}</time>
+              <div>
+                <h2>
+                  <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                </h2>
+                <p>{dek(article.description)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="meta">
+          The <Link href="/research">research page</Link> has the same notes with their figures,
+          data and citations.
         </p>
       </section>
     </div>

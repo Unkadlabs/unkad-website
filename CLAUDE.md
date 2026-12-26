@@ -42,10 +42,26 @@ copy as JSX — there is no CMS and no i18n layer. The only generated content is
   Frontmatter: `title`, `date`, `description`, optional `topics` (rendered as plain metadata,
   never chips), `keywords` (SEO), `image`. Articles that are research notes also have an entry
   in `lib/publications.ts`, which supplies the note number, artifacts, and BibTeX.
-- `app/globals.css` — the single stylesheet (~1100 lines), the V3 "research dossier" system:
-  Source Sans 3 for body/UI, Literata only for article titles and prose, IBM Plex Mono only for
-  code/BibTeX/IDs. Light-only (no dark mode in V3), square surfaces (3px radius on controls
-  only), no shadows/pills/chips/cards, hairline rules carry separation. `--measure: 44rem`.
+- `app/globals.css` is the single stylesheet, the 3.0 system: **one mark, one typeface, no furniture**.
+  The mark is a bar, and each bar stands for one thing counted: full height is what we measured, a
+  stub did not happen or was not clear, rust is a failure. The refusal scene, `NoteFigure` and the
+  social cards (`OgBars` in `lib/og.tsx`) all use it. Never use bars as decoration. Ink is what we
+  measured; teal is the visitor (their guess, and everything they can press). Size does the work
+  that cards, frames, rules and labels do elsewhere, so do not add those. Atkinson Hyperlegible
+  Next for everything (SIL OFL), IBM Plex Mono for code only. Background `#FCFBF8`, light only.
+  Motion only answers a gesture, plus one rise of the bars on load, and all of it is off under
+  reduced motion. No Literata (the founder rejected it), no middle-dot metadata, no arrows after
+  links, no all-caps labels, no em dashes in copy. The logo keeps its seven cells.
+- The home page opens with three full-screen scenes (`components/lab/`) that visitors work
+  themselves, at `/#refuse`, `/#judge` and `/#words`. Each is one idea and one gesture. They replay
+  recorded results and never call a model. Their data comes from `scripts/build-lab-data.mjs`,
+  which reads public sources only (the `qor-hubi-floor` repo and the released Qor corpus). Rerun it
+  after a corpus release, and check the scores it prints: the sentences shown must score close to
+  the full test, or visitors see a kinder result than we published.
+- `lib/refusals.ts` is the single source for the SomaliBench numbers: the corrected v2 counts
+  from the paper's label table. Never retype them in a page.
+- `lib/publications.ts` `figure` holds the counts each note draws, on the site and on its social
+  card. Every count must be traceable to a table in that article.
 - `lib/release.ts` — the single source of truth for dataset release facts (current version,
   release table). A release bump is a one-line edit there; Home, the Qor page table, and the
   Dataset JSON-LD all derive from it.
@@ -65,7 +81,7 @@ Somali passages must be wrapped in `<span lang="so">…</span>` (or `<p lang="so
 with a `<!-- VERIFY SOMALI -->` comment. Founders verify every Somali phrase before it ships —
 don't silently rewrite or "correct" Somali copy; flag it instead.
 
-## Open items (V3 launch state)
+## Open items (resolved at V3)
 
 All V2 placeholders are resolved: the org URLs and mailboxes are real and monitored
 (founder-confirmed 2026-08-13), the dead newsletter form was deleted (add a real backend

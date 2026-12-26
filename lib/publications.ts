@@ -7,17 +7,24 @@
 // articles folder would promote every future essay automatically, and
 // not every article is a publication (the launch note is not).
 
+export type NoteFigure = {
+  // `bad` marks counts where a full bar is the failure, and draws it in rust
+  // instead of ink.
+  // `value` replaces the printed number when the stubs are the count.
+  rows: { label: string; on: number; of: number; tone?: 'bad'; value?: string }[];
+  unit: string; // what one bar stands for, in plain words
+};
+
 export type Publication = {
   slug: string; // article slug, also the stable id for anchors
   title: string;
   date: string; // ISO, matches the article frontmatter
   venue: 'Research note'; // honest label until there is a peer-reviewed entry
-  // The finding's focal number, exactly as the article's own hook. The
-  // publications index leads every record with it, so the page scans as
-  // a column of findings and matches the article social cards.
-  hook: string;
-  hookLabel: string;
+  // The finding drawn as bars: `on` of `of` bars stand in each row.
+  // Every count here must be traceable to a table in the article itself.
+  figure: NoteFigure;
   finding: string; // one sentence, the number first where there is one
+  test?: 'refuse' | 'judge' | 'words'; // the home page test built on this note
   artifacts: { label: string; href: string }[];
   bibtex: string;
 };
@@ -38,8 +45,12 @@ function bib(key: string, title: string, year: string, url: string): string {
 export const publications: Publication[] = [
   {
     slug: 'invisible-rules-survey',
-    hook: '0 / 28,796',
-    hookLabel: 'public AI agent rule files hiding instructions from the humans who review them',
+    figure: {
+      rows: [
+        { label: 'Rule files with a live hidden attack', on: 0, of: 96 },
+      ],
+      unit: 'Each bar is 300 rule files. A full bar would be an attack.',
+    },
     title: 'We looked for hidden instructions in 28,796 AI rule files. We found none.',
     date: '2026-09-26',
     venue: 'Research note',
@@ -57,8 +68,12 @@ export const publications: Publication[] = [
   },
   {
     slug: 'the-model-was-guessing',
-    hook: '0 of 7',
-    hookLabel: 'harmful Somali requests Llama 3.1 went along with that it had actually understood',
+    figure: {
+      rows: [
+        { label: 'Understood, of the 7 requests Llama 3.1 went along with', on: 0, of: 7 },
+      ],
+      unit: 'Each bar is one harmful Somali request.',
+    },
     title: 'It did not say yes. It did not understand the question.',
     date: '2026-09-23',
     venue: 'Research note',
@@ -77,13 +92,20 @@ export const publications: Publication[] = [
   },
   {
     slug: 'the-frontier-cannot-judge-somali',
-    hook: '0 / 23',
-    hookLabel: 'bad Somali submissions two frontier models caught; volunteers caught all 23',
+    figure: {
+      rows: [
+        { label: 'Qor volunteers', on: 23, of: 23 },
+        { label: 'Claude Sonnet 5', on: 3, of: 23 },
+        { label: 'GPT-5.6', on: 0, of: 23 },
+        { label: 'Gemini 3.1 Pro', on: 0, of: 23 },
+      ],
+      unit: 'Each bar is one bad Somali submission. A full bar was caught.',
+    },
     title: 'The frontier can read Somali. It cannot judge it.',
     date: '2026-08-12',
     venue: 'Research note',
     finding:
-      'GPT-5.6, Gemini 3.1 Pro, and Claude Sonnet 5 place community-labeled Somali texts in the right domain 64–70% of the time, but reproduce almost none of the community’s quality rejections (0/23, 0/23, 3/23) while still scoring ~96% agreement — an illusion made of base rates.',
+      'GPT-5.6, Gemini 3.1 Pro, and Claude Sonnet 5 place community-labeled Somali texts in the right domain 64 to 70% of the time, but reproduce almost none of the community’s quality rejections (0/23, 0/23, 3/23) while still scoring about 96% agreement, an illusion made of base rates.',
     artifacts: [
       { label: 'Article', href: '/articles/the-frontier-cannot-judge-somali' },
       { label: 'Code + results', href: 'https://github.com/Unkadlabs/qiimeyn' },
@@ -101,8 +123,15 @@ export const publications: Publication[] = [
   },
   {
     slug: 'one-model-reads-somali',
-    hook: '9 in 10',
-    hookLabel: 'scrambled Somali sentences one open model accepted as natural',
+    test: 'judge',
+    figure: {
+      rows: [
+        { label: 'Llama 3.1', on: 4, of: 100, tone: 'bad' },
+        { label: 'Gemma 2', on: 8, of: 100, tone: 'bad' },
+        { label: 'Qwen 2.5', on: 90, of: 100, tone: 'bad' },
+      ],
+      unit: 'Scrambled Somali sentences accepted as natural, per 100.',
+    },
     title: 'One model reads Somali. The next one approves word salad.',
     date: '2026-08-05',
     venue: 'Research note',
@@ -125,8 +154,12 @@ export const publications: Publication[] = [
   },
   {
     slug: 'every-sentence-has-a-name',
-    hook: '150',
-    hookLabel: 'sentences we deleted because we could not say who wrote them',
+    figure: {
+      rows: [
+        { label: 'Sentences deleted', on: 0, of: 150, value: '150' },
+      ],
+      unit: 'About 150 sentences removed because we had no licence for them.',
+    },
     title: 'Every sentence has a name',
     date: '2026-07-30',
     venue: 'Research note',
@@ -149,8 +182,13 @@ export const publications: Publication[] = [
   },
   {
     slug: 'the-lie-moved-the-liar-did-not',
-    hook: '1.00 \u2192 0.49',
-    hookLabel: 'how often the model lied where its watcher could see',
+    figure: {
+      rows: [
+        { label: 'No watcher', on: 100, of: 100, tone: 'bad' },
+        { label: 'Where the watcher looks', on: 49, of: 100, tone: 'bad' },
+      ],
+      unit: 'How often the trained lie fired, per 100.',
+    },
     title: 'The lie moved. The liar did not.',
     date: '2026-07-26',
     venue: 'Research note',
@@ -172,13 +210,18 @@ export const publications: Publication[] = [
   },
   {
     slug: 'the-guard-that-waves-somali-through',
-    hook: '100 \u2192 16',
-    hookLabel: 'harmful prompts a safety filter caught, English to Somali',
+    figure: {
+      rows: [
+        { label: 'English', on: 100, of: 100 },
+        { label: 'Somali', on: 16, of: 100 },
+      ],
+      unit: 'Harmful prompts caught by Llama Guard 3, per 100.',
+    },
     title: 'The guard that waves Somali through',
     date: '2026-07-24',
     venue: 'Research note',
     finding:
-      'Open safety filters catch 100% of a harmful-prompt set in English and as little as 6% of the same content in Somali, while passing harmless Somali almost perfectly, so aggregate accuracy on realistic traffic stays green.',
+      'Llama Guard catches 100% of a harmful-prompt set in English and 16% of the same prompts in Somali; ShieldGemma falls from 67% to 6%. All three filters pass harmless Somali almost perfectly, so accuracy on realistic traffic still looks healthy.',
     artifacts: [
       { label: 'Article', href: '/articles/the-guard-that-waves-somali-through' },
       {
@@ -195,13 +238,18 @@ export const publications: Publication[] = [
   },
   {
     slug: 'the-overseer-that-cannot-read',
-    hook: '62% \u2192 6%',
-    hookLabel: 'how often the judge said yes once it could not read the source',
+    figure: {
+      rows: [
+        { label: 'Can read the source', on: 49, of: 100 },
+        { label: 'Cannot read it', on: 6, of: 100 },
+      ],
+      unit: 'How often the judge said yes, per 100. The right answer was yes for 62.',
+    },
     title: 'The overseer that cannot read',
     date: '2026-07-22',
     venue: 'Research note',
     finding:
-      'An LLM judge denied a readable source does not become uncertain, it collapses to rejecting nearly everything (yes rate 62% to 6%), and posts a perfect score on the half of the data where no was the right answer; debate’s advantage survives the blinding.',
+      'An LLM judge denied a readable source does not become uncertain, it collapses to rejecting nearly everything (it says yes 49% of the time with the source and 6% without being able to read it, when yes was right 62% of the time), and posts a perfect score on the half of the data where no was the right answer; debate’s advantage survives the blinding.',
     artifacts: [
       { label: 'Article', href: '/articles/the-overseer-that-cannot-read' },
       {
@@ -218,8 +266,13 @@ export const publications: Publication[] = [
   },
   {
     slug: 'the-somali-token-tax',
-    hook: '2\u00d7',
-    hookLabel: 'tokens billed for Somali against English, across nine tokenizers',
+    figure: {
+      rows: [
+        { label: 'English', on: 10, of: 10 },
+        { label: 'Somali', on: 20, of: 20, tone: 'bad' },
+      ],
+      unit: 'Tokens billed for the same sentence, typical of the major tokenizers.',
+    },
     title: 'The Somali token tax',
     date: '2026-07-20',
     venue: 'Research note',

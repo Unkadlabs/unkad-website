@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import NoteFigure from '@/components/NoteFigure';
 import { getAllArticles, getArticle, longDate } from '@/lib/articles';
 import { publications } from '@/lib/publications';
 
@@ -43,7 +44,7 @@ export default async function ArticlePage({ params }: Props) {
   // number, artifacts, and citation for the side rail.
   const pub = publications.find((p) => p.slug === slug);
   const noteNo = pub
-    ? String(publications.length - publications.indexOf(pub)).padStart(2, '0')
+    ? String(publications.length - publications.indexOf(pub))
     : null;
 
   const articleJsonLd = {
@@ -87,6 +88,19 @@ export default async function ArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
+      <header className={pub ? 'article-head has-figure' : 'article-head'}>
+        <div>
+          <h1>{article.title}</h1>
+          <p className="article-dek">{article.description}</p>
+          <p className="note-meta">
+            <span>{noteNo ? `Research note ${noteNo}, not peer reviewed` : 'Essay'}</span>
+            <time dateTime={article.date}>{longDate(article.date)}</time>
+            <span>{article.readingMinutes} min read</span>
+          </p>
+        </div>
+        {pub && <NoteFigure figure={pub.figure} />}
+      </header>
+
       <aside className="article-side">
         <div className="article-side-inner">
           {article.headings.length > 1 && (
@@ -102,7 +116,7 @@ export default async function ArticlePage({ params }: Props) {
             </nav>
           )}
 
-          {pub && (
+          {pub && pub.artifacts.some((a) => !a.href.startsWith('/')) && (
             <div className="rail-block">
               <p className="rail-head">Evidence</p>
               <ul>
@@ -116,38 +130,22 @@ export default async function ArticlePage({ params }: Props) {
               </ul>
             </div>
           )}
-
-          {pub && (
-            <div className="rail-block">
-              <p className="rail-head">Status</p>
-              <p className="rail-meta">{pub.venue} · not peer-reviewed</p>
-            </div>
-          )}
         </div>
       </aside>
 
       <article className="article-main">
-        <p className="article-kicker">
-          {pub ? `Research note ${noteNo}` : 'Lab essay'} ·{' '}
-          <time dateTime={article.date}>{longDate(article.date)}</time> ·{' '}
-          {article.readingMinutes} min read
-        </p>
-        <h1>{article.title}</h1>
-        <p className="article-dek">{article.description}</p>
-        <p className="article-byline">Unkad Labs</p>
-
         <div className="article-body" dangerouslySetInnerHTML={{ __html: article.html }} />
 
         <footer className="article-foot">
-          {article.topics.length > 0 && <p>Topics: {article.topics.join(' / ')}</p>}
+          {article.topics.length > 0 && <p>Topics: {article.topics.join(', ')}</p>}
           {pub && (
             <details>
-              <summary>Cite this note (BibTeX)</summary>
+              <summary>Cite this note</summary>
               <pre>{pub.bibtex}</pre>
             </details>
           )}
-          <p style={{ marginTop: 'var(--s3)' }}>
-            <Link href="/articles">← All articles</Link>
+          <p>
+            <Link href="/articles">All articles</Link>
           </p>
         </footer>
       </article>

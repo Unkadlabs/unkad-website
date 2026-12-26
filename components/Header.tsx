@@ -51,8 +51,9 @@ export default function Header() {
     <header className="site-header">
       <div className="container">
         <Link className="wordmark" href="/">
-          <UnkadMark size={16} />
+          <UnkadMark size={26} />
           Unkad Labs
+          <span className="tagline">Independent Somali AI research lab</span>
         </Link>
         <nav aria-label="Main">
           <button
