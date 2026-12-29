@@ -65,7 +65,7 @@ question answers itself.
 Three open models: Gemma 2 at 9B, Llama 3.1 at 8B, Qwen2.5 at 7B. 200 verified
 Somali sentences from our corpus with their shuffled counterparts, and 200 clean
 English news sentences with theirs as a control. 2,400 judgements, everything
-local, on 4-bit quantised weights, on one machine in Mogadishu. No API keys, no
+local, on 4-bit quantised weights, on one machine. No API keys, no
 rented compute.
 
 The control is what makes the result mean anything. A model that is simply bad at
